@@ -74,7 +74,7 @@ in
 
   services.rex = {
     enable = true;
-    extraListen = [ "http://192.168.193.156:7297" ];
+    extraListen = [ "http://192.168.193.156:17297" ];
     allowAnonymous = true;
   };
 
