@@ -26,7 +26,6 @@ let
     duf
     comma
     silicon
-    zig
     cmake
     ninja
     mosh

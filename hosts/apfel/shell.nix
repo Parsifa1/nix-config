@@ -3,7 +3,6 @@ let
   PATH = config.genPath [
     "/etc/profiles/per-user/$USER/bin" # NIX_PATH
     "/run/current-system/sw/bin"
-    "/opt/homebrew/opt/llvm@20/bin" # LLVM_PATH
     "/usr/local/bin" # NATIVE
     "/usr/bin"
     "/bin"
