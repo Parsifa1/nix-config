@@ -28,7 +28,7 @@ let
     silicon
     cmake
     ninja
-    mosh
+    openssh
     exiftool
     gh
     xld
