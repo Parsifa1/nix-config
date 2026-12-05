@@ -3,12 +3,12 @@
   programs.git = {
     enable = true;
     package = pkgs.git;
-    signing.format = "openpgp";
+    signing.format = "ssh";
     settings = {
       user = {
         name = "Parsifa1";
         email = "li.aldric@gmail.com";
-        signingkey = "99B21766F86301CA";
+        signingkey = "~/.ssh/id_rsa.pub";
       };
       core.editor = "nvim";
       credential.helper = cfg.credentialHelper or "store --file $HOME/.config/git/credentials";

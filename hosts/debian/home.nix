@@ -29,10 +29,7 @@
       hideReadOnly = false;
     };
     zoxide.enable = true;
-    git = {
-      enable = true;
-      gpgSign = false;
-    };
+    git. enable = true;
     yazi = {
       enable = true;
       compact = true;
