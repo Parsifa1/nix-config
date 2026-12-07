@@ -15,7 +15,6 @@ in
   home.sessionVariables = {
     inherit PATH;
     EDITOR = "nvim";
-    GPG_TTY = "$(tty)";
     NH_FLAKE = "$HOME/Desktop/nix";
     PNPM_HOME = "$HOME/.local/share/pnpm";
     DOCKER_CONFIG = "$HOME/.config/docker";

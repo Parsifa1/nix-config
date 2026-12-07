@@ -6,6 +6,7 @@
   home.homeDirectory = "/home/${config.username}";
   home.stateVersion = "24.11"; # Please read the comment before changing.
   home.packages = with pkgs; [
+    openssh
     nixfmt-rs
     lazydocker
     fastfetch
@@ -22,20 +23,16 @@
   userPackages = {
     atuin.enable = true;
     secret.enable = true;
-    # zellij.enable = true;
     lazygit.enable = true;
     starship = {
       enable = true;
       hideReadOnly = false;
     };
     zoxide.enable = true;
-    git. enable = true;
+    git.enable = true;
     yazi = {
       enable = true;
       compact = true;
-    };
-    lang = {
-      rust.enable = true;
     };
   };
   programs.man.generateCaches = false;
