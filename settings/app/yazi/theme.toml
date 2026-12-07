@@ -85,7 +85,7 @@ hovered = { underline = true }
 # : Which {{{
 
 [which]
-mask            = { hidden = true }
+mask            = {}
 cand            = { fg = "#83a598" }
 rest            = { fg = "#928374" }
 desc            = { fg = "#fe8019" }
@@ -128,6 +128,7 @@ prepend_exts  = [{ name = "age", text = "󰦝", fg = "#ACBF87" }]
 prepend_files = [{ name = ".envrc", text = "", fg = "#cbe3b3" }]
 prepend_dirs  = [
   { name = ".config", text = "" },
+  { name = ".jj", text = "" },
   { name = ".git", text = "" },
   { name = ".github", text = "" },
   { name = ".npm", text = "" },
