@@ -47,7 +47,6 @@ in
     direnv.enable = true;
     git.enable = true;
     zellij.enable = true;
-    lazygit.enable = true;
     neovim.enable = true;
     emacs.enable = true;
     ssh = {

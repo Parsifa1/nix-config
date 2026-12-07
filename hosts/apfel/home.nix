@@ -56,7 +56,6 @@ in
       enable = true;
       credentialHelper = "osxkeychain";
     };
-    lazygit.enable = true;
     neovim.enable = true;
     ssh.enable = true;
     starship.enable = true;

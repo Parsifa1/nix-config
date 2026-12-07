@@ -23,7 +23,6 @@
   userPackages = {
     atuin.enable = true;
     secret.enable = true;
-    lazygit.enable = true;
     starship = {
       enable = true;
       hideReadOnly = false;
