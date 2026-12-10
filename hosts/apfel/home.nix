@@ -47,6 +47,7 @@ let
 in
 {
   userPackages = {
+    k8s.enable = true;
     atuin.enable = true;
     secret.enable = true;
     agent.enable = true;

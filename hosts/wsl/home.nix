@@ -41,6 +41,7 @@ in
 {
   userPackages = {
     fhs.enable = true;
+    k8s.enable = true;
     atuin.enable = true;
     agent.enable = true;
     secret.enable = true;

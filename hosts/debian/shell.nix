@@ -16,8 +16,6 @@ in
     inherit PATH;
     EDITOR = "nvim";
     NH_FLAKE = "$HOME/Desktop/nix";
-    KUBECONFIG = "$HOME/.config/kube";
-    KUBECACHEDIR = "$HOME/.cache/kube";
     PNPM_HOME = "$HOME/.local/share/pnpm";
     DOCKER_CONFIG = "$HOME/.config/docker";
     WAKATIME_HOME = "$HOME/.local/share/wakatime";

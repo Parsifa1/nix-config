@@ -21,6 +21,7 @@
     nodejs_24
   ];
   userPackages = {
+    k8s.enable = true;
     atuin.enable = true;
     secret.enable = true;
     starship = {
