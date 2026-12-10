@@ -75,6 +75,11 @@ in
   programs.rex.terminfo = false;
   services.rex = {
     enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "wsl-rex";
+    };
+    environment.HTTPS_PROXY = "http://127.0.0.1:7890";
     extraListen = [ "http://192.168.193.156:17297" ];
     allowAnonymous = true;
   };
