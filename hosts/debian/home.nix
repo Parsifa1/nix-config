@@ -7,7 +7,6 @@
   home.stateVersion = "24.11"; # Please read the comment before changing.
   home.packages = with pkgs; [
     openssh
-    nixfmt-rs
     lazydocker
     fastfetch
     fzf
@@ -18,7 +17,6 @@
     rclone
     dust
     neovim
-    nodejs_24
   ];
   userPackages = {
     k8s.enable = true;
