@@ -2,7 +2,7 @@
 let
   writePython = name: pkgs.writers.writePython3 name { doCheck = false; };
   renderer = writePython "lazygit-deltiff" ''
-    import itertools, json, os, re, subprocess, sys
+    import functools, itertools, json, os, re, subprocess, sys
     GIT = ["${pkgs.git}/bin/git", "diff", "--no-ext-diff"]
     DIFFT = ["${pkgs.difftastic}/bin/difft", "--display", "json", "--"]
     DELTA = ["${pkgs.delta}/bin/delta", "--dark", "--paging=never"]
@@ -29,6 +29,9 @@ let
         return header if diff.stdout or rename or old_mode != new_mode else b""
     def paint(line, spans):
         marker, body = line[:1], line[1:]
+        join = lambda ms, s: ms[:-1] + [(ms[-1][0], max(ms[-1][1], s[1]))] if ms and not body[ms[-1][1]:s[0]].strip() else ms + [s]
+        spans = functools.reduce(join, spans, [])
+        spans = [] if len(spans) == 1 and not (body[:spans[0][0]] + body[spans[0][1]:]).strip() else spans
         base, emph = (b"\x1b[38;2;1;%d;%dm" % (1 + (marker == b"+"), tone) for tone in (2, 1))
         pieces = (body[previous:start] + emph + body[start:end] + base
                   for previous, (start, end) in zip(itertools.chain((0,), (end for _, end in spans)), spans))
