@@ -6,5 +6,6 @@
     CODEX_HOME = "$HOME/.config/codex";
     CLAUDE_CONFIG_DIR = "$HOME/.config/claude";
     IMPECCABLE_HOME = "$HOME/.local/share/impeccable";
+    IMPECCABLE_UPDATE_CACHE = "$HOME/.local/share/impeccable/update-check.json";
   };
 }
