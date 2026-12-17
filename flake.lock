@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796325262,
-        "narHash": "sha256-7TAOUdPBEaodghQ7yTxE+VOEZrR7yQrxvuFdU4OB1z4=",
+        "lastModified": 1797511047,
+        "narHash": "sha256-nWjKxr014e4av/KNju9d/JTPSFjf8fFMYbnlv4ecqSo=",
         "owner": "parsifa1",
         "repo": "cloudtix",
-        "rev": "d4312583da7a6d27a677a014511f0f2cfb635cca",
+        "rev": "85e834e706f732cef9f9934eba015062af880d3a",
         "type": "github"
       },
       "original": {
