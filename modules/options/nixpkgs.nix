@@ -9,6 +9,8 @@ let
     cloudtide.overlay
     # rust toolchain
     fenix.overlays.default
+    # neovim-nightly
+    neovim-nightly.overlays.default
   ];
 in
 {
