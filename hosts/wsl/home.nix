@@ -68,7 +68,6 @@ in
       haskell.enable = true;
       frontend.enable = true;
       latex.enable = true;
-      # moonbit.enable = true;
     };
   };
 
@@ -79,10 +78,11 @@ in
       enable = true;
       hostname = "wsl-rex";
     };
+    environment.NO_PROXY = ".tailb76b33.ts.net";
     environment.HTTPS_PROXY = "http://127.0.0.1:7890";
-    extraListen = [ "http://192.168.193.156:17297" ];
-    allowAnonymous = true;
   };
+  systemd.user.services.rex.Service.ExecStartPost =
+    "${config.services.rex.package}/bin/rex --autostart=false server tailscale on --outbound";
 
   xdg.enable = true;
   home = {
