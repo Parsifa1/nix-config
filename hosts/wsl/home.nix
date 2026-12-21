@@ -46,7 +46,11 @@ in
     agent.enable = true;
     secret.enable = true;
     direnv.enable = true;
-    git.enable = true;
+    git = {
+      enable = true;
+      lazygitClipboard = "osc52";
+      lazygitClipboardRead = "win32yank.exe -o";
+    };
     zellij.enable = true;
     neovim.enable = true;
     emacs.enable = true;
@@ -78,8 +82,12 @@ in
       enable = true;
       hostname = "wsl-rex";
     };
-    environment.NO_PROXY = ".tailb76b33.ts.net";
-    environment.HTTPS_PROXY = "http://127.0.0.1:7890";
+    package = config.programs.rex.package.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+      postFixup = (old.postFixup or "") + ''
+        wrapProgram "$out/bin/rex-net-tailscale" --set HTTPS_PROXY http://127.0.0.1:7890
+      '';
+    });
   };
   systemd.user.services.rex.Service.ExecStartPost =
     "${config.services.rex.package}/bin/rex --autostart=false server tailscale on --outbound";

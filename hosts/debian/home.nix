@@ -27,7 +27,10 @@
       hideReadOnly = false;
     };
     zoxide.enable = true;
-    git.enable = true;
+    git = {
+      enable = true;
+      lazygitClipboard = "osc52";
+    };
     yazi = {
       enable = true;
       compact = true;
