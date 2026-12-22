@@ -7,8 +7,6 @@
         source "${config.sops.templates."beszel.env".path}"
         set +a
         export PATH="${pkgs.smartmontools}/bin:$PATH"
-        # TODO: enable checks again once beszel ships the fix for the darwin unix-socket
-        # path overflow (https://github.com/henrygd/beszel/issues/2730).
         exec ${pkgs.beszel}/bin/beszel-agent
       '';
       serviceConfig = {
@@ -45,6 +43,20 @@
         ProcessType = "Background";
         StandardOutPath = "/var/log/ac-nosleep.log";
         StandardErrorPath = "/var/log/ac-nosleep.log";
+      };
+    };
+    timemachine-backup = {
+      script = ''
+        [ -d /Volumes/Backup ] || exit 0
+        exec /usr/bin/tmutil startbackup --auto --block
+      '';
+      serviceConfig = {
+        StartCalendarInterval = {
+          Hour = 6;
+          Minute = 0;
+        };
+        StandardOutPath = "/var/log/timemachine-backup.log";
+        StandardErrorPath = "/var/log/timemachine-backup.log";
       };
     };
   };
