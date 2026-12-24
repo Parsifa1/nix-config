@@ -48,10 +48,8 @@
     timemachine-backup = {
       script = ''
         [ -d /Volumes/Backup ] || exit 0
-        before="$(/usr/bin/tmutil latestbackup 2>/dev/null || true)"
         /usr/bin/tmutil startbackup --auto --block
-        after="$(/usr/bin/tmutil latestbackup 2>/dev/null || true)"
-        [ -n "$after" ] && [ "$after" != "$before" ] && /usr/bin/tmutil deletelocalsnapshots /      
+        /usr/bin/tmutil deletelocalsnapshots /
       '';
       serviceConfig = {
         StartCalendarInterval = {
