@@ -3,6 +3,7 @@
     nixfmt-rs.url = "github:Mic92/nixfmt-rs";
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    determinate-nix.url = "https://flakehub.com/f/DeterminateSystems/nix-src/*";
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
     neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
     home-manager = {
