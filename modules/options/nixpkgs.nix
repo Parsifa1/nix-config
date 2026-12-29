@@ -4,6 +4,7 @@ let
   overlays = with inputs; [
     (final: prev: {
       nixfmt-rs = nixfmt-rs.packages.${system}.default;
+      nix = determinate-nix.packages.${system}.default;
     })
     # my nur overlays
     cloudtide.overlay
